@@ -1,0 +1,38 @@
+#include "raylib.h"
+
+int main(void)
+{
+    const int largeur = 800;
+    const int hauteur = 450;
+    int RectangleGauche = 100;
+    int distance =150;
+    InitWindow(largeur, hauteur, "Ma premiere fenetre raylib");
+    SetTargetFPS(60); // 60 images par seconde
+
+    Vector2 pos = { 400.0f, 225.0f };
+
+    while (!WindowShouldClose()) // vrai si ESC ou croix de fermeture
+    {
+        //travaille deplacement
+        if (IsKeyDown(KEY_RIGHT)) pos.x += 10;
+        if (IsKeyDown(KEY_LEFT)) pos.x -= 10;
+        /*if (IsKeyDown(KEY_DOWN)) pos.y += 10;*/
+        if (IsKeyDown(KEY_UP)) pos.y -= 10;
+        bool au_dessus_horizontalement = (pos.x >= RectangleGauche) && (pos.x <= RectangleGauche + distance) && (pos.y +81 == 100);
+        if (au_dessus_horizontalement == false) pos.y +=1;
+        //fqaire en sorte qui ne desende plus si jamais il est en contacte avec un mur
+
+
+
+        BeginDrawing();
+
+        ClearBackground(RAYWHITE);
+        DrawText("Petite bite Paptimus !", 190, 200, 20, DARKGRAY);
+        DrawRectangle((int)pos.x, (int)pos.y, 10, 81, RED);
+        DrawRectangleLinesEx((Rectangle){RectangleGauche,100,distance,80}, 4, MAROON);
+
+        EndDrawing();
+    }
+    CloseWindow(); // libere la fenetre 
+    return 0;
+}
